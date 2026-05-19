@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 100 So'zlar & Gap Strukturalari</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07070e;--s1:#0d0d18;--s2:#121220;--card:#16162a;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#e2e4f0;--muted:#6868a0;--dim:#2a2a45;
+  --a:#7c6af7;--b:#f76a8a;--c:#6af7c0;--d:#f7c06a;--e:#6ab4f7;--f:#f7a06a;
+}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* NEON AMBIENT LIGHTS */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 55% 35% at 5% 15%, rgba(124,106,247,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 25% at 95% 5%, rgba(247,106,138,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 30% at 90% 90%, rgba(106,247,192,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 25% at 10% 85%, rgba(247,192,106,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 20% at 50% 50%, rgba(106,180,247,0.04) 0%, transparent 60%);
+  pointer-events:none;z-index:0;animation:ambientPulse 8s ease-in-out infinite alternate;
+}
+@keyframes ambientPulse{
+  0%{opacity:0.7}
+  100%{opacity:1}
+}
+
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+
+/* NEON SCANLINES */
+body .scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:0}
+
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1}
+
+/* ── HERO ── */
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--border);position:relative}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;width:180px;height:1px;background:linear-gradient(90deg,var(--a),transparent);box-shadow:0 0 12px var(--a)}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--a);text-transform:uppercase;margin-bottom:16px;opacity:0;animation:up .5s .1s forwards;text-shadow:0 0 20px rgba(124,106,247,.7)}
+.hero h1{font-family:'Archivo Black',sans-serif;font-size:clamp(38px,8vw,72px);line-height:1;letter-spacing:-.02em;margin-bottom:14px;opacity:0;animation:up .5s .2s forwards}
+.hero h1 span{color:var(--d);text-shadow:0 0 30px rgba(247,192,106,.6),0 0 70px rgba(247,192,106,.2)}
+.hero p{color:var(--muted);font-size:15px;max-width:500px;line-height:1.7;opacity:0;animation:up .5s .3s forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:8px;padding:28px 0 0;position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--border);margin-bottom:32px}
+.tab{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;padding:10px 20px;border-radius:100px;cursor:pointer;border:1px solid var(--border);color:var(--muted);transition:all .25s;background:transparent}
+.tab.active{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 0 20px rgba(124,106,247,.5),0 0 40px rgba(124,106,247,.2),inset 0 0 20px rgba(255,255,255,.05)}
+.tab:hover:not(.active){border-color:rgba(124,106,247,.4);color:var(--text);box-shadow:0 0 10px rgba(124,106,247,.2)}
+
+/* ── SEARCH ── */
+.search-wrap{margin-bottom:28px;position:relative}
+.search-wrap input{width:100%;padding:14px 20px 14px 46px;background:var(--s2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:all .25s}
+.search-wrap input:focus{border-color:rgba(124,106,247,.5);box-shadow:0 0 0 1px rgba(124,106,247,.2),0 0 20px rgba(124,106,247,.15)}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+
+/* ── CATEGORY FILTER ── */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.cat-btn{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;padding:5px 14px;border-radius:100px;cursor:pointer;border:1px solid var(--border);color:var(--muted);background:transparent;transition:all .2s}
+.cat-btn.on{color:#000;border-color:transparent}
+.cat-btn:hover:not(.on){color:var(--text);border-color:var(--border2)}
+
+/* ── WORD GRID ── */
+.words-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:default}
+.word-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 8px 32px rgba(0,0,0,.4),0 0 20px rgba(124,106,247,.08)}
+.word-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px}
+.word-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);border-radius:14px 14px 0 0}
+.word-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.word-en{font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:-.01em;line-height:1}
+.word-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.05em}
+.word-pos{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;padding:2px 8px;border-radius:100px;margin-bottom:8px;letter-spacing:.06em}
+.word-uz{font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:300}
+.word-example{background:rgba(255,255,255,.03);border-radius:8px;padding:10px 12px;font-size:13px;border:1px solid rgba(255,255,255,.04)}
+.word-ex-en{color:var(--text);margin-bottom:3px;line-height:1.5}
+.word-ex-uz{color:var(--muted);font-size:12px;font-weight:300}
+.word-ex-en em{font-style:normal;font-weight:700}
+
+/* ── PAGE SECTION ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── STRUCTURES ── */
+.struct-section{margin-bottom:44px}
+.struct-section-title{font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:-.01em;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.struct-section-title span{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.08em}
+.struct-cards{display:flex;flex-direction:column;gap:12px}
+.struct-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;transition:all .25s;position:relative;overflow:hidden}
+.struct-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+.struct-card:hover{border-color:rgba(124,106,247,.25);box-shadow:0 8px 32px rgba(0,0,0,.3),0 0 30px rgba(124,106,247,.06)}
+.struct-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.struct-name{font-size:16px;font-weight:600;color:var(--text)}
+.struct-level{font-family:'DM Mono',monospace;font-size:10px;padding:3px 10px;border-radius:100px;letter-spacing:.08em}
+.formula{font-family:'DM Mono',monospace;font-size:13px;background:rgba(124,106,247,.06);border:1px solid rgba(124,106,247,.2);border-radius:10px;padding:12px 16px;margin-bottom:14px;color:var(--a);letter-spacing:.02em;line-height:1.8;box-shadow:0 0 20px rgba(124,106,247,.08),inset 0 0 20px rgba(124,106,247,.03)}
+.formula span{color:var(--d);text-shadow:0 0 10px rgba(247,192,106,.4)}
+.struct-examples{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.struct-ex{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:8px;padding:10px 12px;font-size:13px;transition:all .2s}
+.struct-ex:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.07)}
+.struct-ex .en{color:var(--text);margin-bottom:3px;line-height:1.5}
+.struct-ex .en em{font-style:normal;color:var(--c);font-weight:600;text-shadow:0 0 10px rgba(106,247,192,.5)}
+.struct-ex .uz{color:var(--muted);font-size:12px}
+.struct-note{font-size:12px;color:var(--muted);margin-top:10px;padding:8px 12px;background:rgba(247,192,106,.04);border:1px solid rgba(247,192,106,.12);border-radius:8px;line-height:1.5;box-shadow:0 0 10px rgba(247,192,106,.04)}
+
+/* no results */
+.no-results{text-align:center;padding:60px 20px;color:var(--muted);font-family:'DM Mono',monospace;font-size:13px}
+
+@media(max-width:600px){
+  .words-grid{grid-template-columns:1fr 1fr}
+  .struct-examples{grid-template-columns:1fr}
+  .tabs{overflow-x:auto;padding-bottom:0}
+}
+@media(max-width:400px){.words-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="scanlines"></div>
+
+<div class="hero">
+  <div class="hero-eyebrow">📚 Ingliz tili qo'llanmasi</div>
+  <h1>Top 100 So'z &<br><span>Gap Strukturalari</span></h1>
+  <p>Eng ko'p ishlatiladigan ingliz so'zlari — gap misollari va o'zbekcha tarjima bilan. Shuningdek eng muhim gap formulalari.</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('words',this)">📖 Top 100 So'z</div>
+  <div class="tab" onclick="switchTab('structures',this)">📐 Gap Strukturalari</div>
+</div>
+
+<!-- WORDS PAGE -->
+<div class="page active" id="page-words">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="So'z qidiring... (inglizcha yoki o'zbekcha)" oninput="filterWords()">
+  </div>
+  <div class="cats" id="catBtns"></div>
+  <div class="words-grid" id="wordsGrid"></div>
+  <div class="no-results" id="noResults" style="display:none">Hech narsa topilmadi 🔍</div>
+</div>
+
+<!-- STRUCTURES PAGE -->
+<div class="page" id="page-structures">
+  <div id="structuresContainer"></div>
+</div>
+
+</div>
+
+<script>
+// ══════════════════════════════════
+// WORD DATA
+// ══════════════════════════════════
+const WORDS = [
+  // ARTICLES
+  {n:1,en:'the',uz:'aniqlik artikli',pos:'Article',cat:'Artikl',col:'#7c6af7',
+   ex:"The book on the table is mine.",exuz:"Stoldagi kitob meniki."},
+  {n:2,en:'a',uz:'noaniq artikl (undoshdan oldin)',pos:'Article',cat:'Artikl',col:'#7c6af7',
+   ex:"I saw a dog in the park.",exuz:"Men parkda it ko'rdim."},
+  {n:3,en:'an',uz:'noaniq artikl (unlidan oldin)',pos:'Article',cat:'Artikl',col:'#7c6af7',
+   ex:"She is an engineer.",exuz:"U muhandis."},
+
+  // PRONOUNS
+  {n:4,en:'I',uz:'Men',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"I study English every day.",exuz:"Men har kuni ingliz tilini o'rganaman."},
+  {n:5,en:'you',uz:'Sen / Siz',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"You are doing great!",exuz:"Siz ajoyib qilyapsiz!"},
+  {n:6,en:'he',uz:'U (erkak)',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"He works hard every day.",exuz:"U har kuni qattiq ishlaydi."},
+  {n:7,en:'she',uz:'U (ayol)',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"She has a brilliant mind.",exuz:"Uning ajoyib aqli bor."},
+  {n:8,en:'it',uz:'U (narsa/hayvon)',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"It is very cold today.",exuz:"Bugun juda sovuq."},
+  {n:9,en:'we',uz:'Biz',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"We learn something new every day.",exuz:"Biz har kuni yangi narsa o'rganamiz."},
+  {n:10,en:'they',uz:'Ular',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"They arrived late last night.",exuz:"Ular kecha kech kelishdi."},
+  {n:11,en:'me',uz:'Menga / Meni',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"She gave me a book.",exuz:"U menga kitob berdi."},
+  {n:12,en:'him',uz:'Unga / Uni (erkak)',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"I saw him at the park.",exuz:"Men uni parkda ko'rdim."},
+  {n:13,en:'her',uz:'Unga / Uni (ayol)',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"He helped her with the task.",exuz:"U unga vazifada yordam berdi."},
+  {n:14,en:'us',uz:'Bizga / Bizni',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"They invited us to the party.",exuz:"Ular bizni ziyofatga taklif qilishdi."},
+  {n:15,en:'them',uz:'Ularga / Ularni',pos:'Pronoun',cat:'Olmosh',col:'#6ab4f7',
+   ex:"I called them yesterday.",exuz:"Men ularni kecha chaqirdim."},
+
+  // VERBS
+  {n:16,en:'be',uz:'Bo\'lmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"You can be anything you want.",exuz:"Siz xohlagan narsaga aylanishingiz mumkin."},
+  {n:17,en:'have',uz:'Ega bo\'lmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"I have a dream.",exuz:"Mening orzuyim bor."},
+  {n:18,en:'do',uz:'Qilmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Do your best every single day.",exuz:"Har kuni qo'lingizdan kelganini qiling."},
+  {n:19,en:'say',uz:'Aytmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"She said something important.",exuz:"U muhim bir narsa aytdi."},
+  {n:20,en:'go',uz:'Bormoq / Ketmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Let's go to the library.",exuz:"Kutubxonaga boraylik."},
+  {n:21,en:'get',uz:'Olmoq / Bo\'lmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"You will get better with practice.",exuz:"Mashq bilan yaxshilanasiz."},
+  {n:22,en:'make',uz:'Qilmoq / Yaratmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Hard work makes a difference.",exuz:"Mehnat farq yaratadi."},
+  {n:23,en:'know',uz:'Bilmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"I know the answer.",exuz:"Men javobni bilaman."},
+  {n:24,en:'think',uz:'O\'ylamoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Think before you speak.",exuz:"Gapirish oldidan o'ylang."},
+  {n:25,en:'take',uz:'Olmoq / Olib ketmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Take every opportunity you get.",exuz:"Har bir imkoniyatni qo'lga oling."},
+  {n:26,en:'come',uz:'Kelmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Success will come to those who work.",exuz:"Muvaffaqiyat ishlaganlar uchun keladi."},
+  {n:27,en:'see',uz:'Ko\'rmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"I can see the progress you are making.",exuz:"Men siz qilayotgan rivojlanishni ko'ryapman."},
+  {n:28,en:'want',uz:'Xohlamoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"I want to improve my English.",exuz:"Men ingliz tilini yaxshilamoqchiman."},
+  {n:29,en:'look',uz:'Qaramoq / Ko\'rinmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"She looks very confident.",exuz:"U juda ishonchli ko'rinadi."},
+  {n:30,en:'give',uz:'Bermoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Give it your best shot.",exuz:"Qo'lingizdan kelganini bering."},
+  {n:31,en:'find',uz:'Topmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Find your passion and pursue it.",exuz:"Ishtiyoqingizni toping va unga intiling."},
+  {n:32,en:'tell',uz:'Aytib bermoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Tell me about your experience.",exuz:"Tajribangiz haqida aytib bering."},
+  {n:33,en:'work',uz:'Ishlash',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Work hard and stay focused.",exuz:"Qattiq ishlang va diqqatingizni jamlang."},
+  {n:34,en:'call',uz:'Chaqirmoq / Telefon qilmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"I will call you tomorrow morning.",exuz:"Ertaga ertalab sizga qo'ng'iroq qilaman."},
+  {n:35,en:'keep',uz:'Saqlash / Davom ettirish',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Keep moving forward no matter what.",exuz:"Qanday bo'lmasin oldinga harakat qiling."},
+  {n:36,en:'try',uz:'Urinmoq / Harakat qilmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Try your best every single day.",exuz:"Har kuni qo'lingizdan kelganini qiling."},
+  {n:37,en:'ask',uz:'So\'ramoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"Don't be afraid to ask questions.",exuz:"Savol so'rashdan qo'rqmang."},
+  {n:38,en:'need',uz:'Kerak bo\'lmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"You need to practice every day.",exuz:"Har kuni mashq qilishingiz kerak."},
+  {n:39,en:'feel',uz:'His qilmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"I feel confident when I speak English.",exuz:"Inglizcha gapirganim meni ishonchli his qildiradi."},
+  {n:40,en:'become',uz:'Aylanmoq / Bo\'lmoq',pos:'Verb',cat:'Fe\'l',col:'#6af7c0',
+   ex:"You can become anything you wish.",exuz:"Siz xohlagan narsaga aylanishingiz mumkin."},
+
+  // PREPOSITIONS
+  {n:41,en:'in',uz:'Ichida / da',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"She lives in a small city.",exuz:"U kichik shaharda yashaydi."},
+  {n:42,en:'on',uz:'Ustida / da',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"The book is on the table.",exuz:"Kitob stol ustida."},
+  {n:43,en:'at',uz:'Da / Vaqt ko\'rsatadi',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"Meet me at the library at 5.",exuz:"Men bilan soat 5 da kutubxonada uchrash."},
+  {n:44,en:'to',uz:'Ga / Tomonga',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"She went to the store.",exuz:"U do'konga bordi."},
+  {n:45,en:'for',uz:'Uchun',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"This book is for beginners.",exuz:"Bu kitob boshlang'ichlar uchun."},
+  {n:46,en:'with',uz:'Bilan',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"She came with her brother.",exuz:"U ukasi bilan keldi."},
+  {n:47,en:'from',uz:'Dan (joy yoki vaqt)',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"He is from Uzbekistan.",exuz:"U O'zbekistondan."},
+  {n:48,en:'of',uz:'Ning (egalik)',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"The end of the road is near.",exuz:"Yo'lning oxiri yaqin."},
+  {n:49,en:'about',uz:'Haqida',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"Tell me about your dream.",exuz:"Orzuingiz haqida ayting."},
+  {n:50,en:'by',uz:'Tomonidan / Orqali',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"This book was written by Coelho.",exuz:"Bu kitob Koelo tomonidan yozilgan."},
+  {n:51,en:'up',uz:'Yuqoriga',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"Never give up on your dreams.",exuz:"Orzularingizdan voz kechmang."},
+  {n:52,en:'out',uz:'Tashqariga / Chiqib',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"Find out the truth for yourself.",exuz:"Haqiqatni o'zingiz toping."},
+  {n:53,en:'into',uz:'Ichiga',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"She walked into the room quietly.",exuz:"U xonaga jimgina kirdi."},
+  {n:54,en:'through',uz:'Orqali / Ichidan',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"Success comes through hard work.",exuz:"Muvaffaqiyat mehnat orqali keladi."},
+  {n:55,en:'after',uz:'Keyin / Dan keyin',pos:'Preposition',cat:'Predlog',col:'#f76a8a',
+   ex:"After the storm comes the calm.",exuz:"Bo'randan keyin tinchlik keladi."},
+
+  // CONJUNCTIONS
+  {n:56,en:'and',uz:'Va',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"Work hard and stay patient.",exuz:"Qattiq ishlang va sabr qiling."},
+  {n:57,en:'but',uz:'Lekin / Ammo',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"He is poor but happy.",exuz:"U kambag'al, lekin baxtli."},
+  {n:58,en:'or',uz:'Yoki',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"You can read or listen.",exuz:"Siz o'qishingiz yoki tinglashingiz mumkin."},
+  {n:59,en:'so',uz:'Shuning uchun / Shunday',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"I was tired, so I went to bed.",exuz:"Charchadim, shuning uchun yotdim."},
+  {n:60,en:'because',uz:'Chunki / Sababli',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"She succeeded because she worked hard.",exuz:"U muvaffaqiyatga erishdi, chunki qattiq ishladi."},
+  {n:61,en:'if',uz:'Agar',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"If you try, you will succeed.",exuz:"Agar harakat qilsangiz, muvaffaqiyatga erishasiz."},
+  {n:62,en:'when',uz:'Qachon / da',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"Call me when you arrive.",exuz:"Yetib kelganingizda menga qo'ng'iroq qiling."},
+  {n:63,en:'although',uz:'Garchi / bo\'lsa ham',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"Although he was tired, he kept going.",exuz:"Garchi charchagan bo'lsa ham, davom etdi."},
+  {n:64,en:'while',uz:'Paytida / Shu bilan birga',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"She sang while cooking dinner.",exuz:"U kechki ovqat pishirish paytida qo'shiq aytdi."},
+  {n:65,en:'however',uz:'Biroq / Lekin',pos:'Conjunction',cat:'Bog\'lovchi',col:'#f7c06a',
+   ex:"It was hard. However, I didn't give up.",exuz:"Qiyin edi. Biroq men taslim bo'lmadim."},
+
+  // ADJECTIVES
+  {n:66,en:'good',uz:'Yaxshi',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Consistency is a good habit.",exuz:"Izchillik yaxshi odat."},
+  {n:67,en:'new',uz:'Yangi',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Every day is a new opportunity.",exuz:"Har kun yangi imkoniyat."},
+  {n:68,en:'first',uz:'Birinchi',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"The first step is always the hardest.",exuz:"Birinchi qadam har doim eng qiyin."},
+  {n:69,en:'great',uz:'Ajoyib / Katta',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"You have made great progress.",exuz:"Siz katta yutuqlarga erishdingiz."},
+  {n:70,en:'own',uz:'O\'z / O\'zining',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Follow your own path in life.",exuz:"Hayotda o'z yo'lingizdan boring."},
+  {n:71,en:'other',uz:'Boshqa',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Learn from other people's mistakes.",exuz:"Boshqa odamlarning xatolaridan o'rganing."},
+  {n:72,en:'old',uz:'Eski / Keksa',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Old habits are hard to break.",exuz:"Eski odatlardan qutulish qiyin."},
+  {n:73,en:'different',uz:'Boshqacha / Farqli',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Every person has a different story.",exuz:"Har bir odamning boshqacha hikoyasi bor."},
+  {n:74,en:'important',uz:'Muhim',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"Vocabulary is important for fluency.",exuz:"So'z boyligi ravonlik uchun muhim."},
+  {n:75,en:'possible',uz:'Mumkin / Amalga oshirib bo\'ladigan',pos:'Adjective',cat:'Sifat',col:'#f7a06a',
+   ex:"With hard work, anything is possible.",exuz:"Mehnat bilan har narsa mumkin."},
+
+  // ADVERBS
+  {n:76,en:'not',uz:'Emas / Yo\'q',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"Do not give up on your dreams.",exuz:"Orzularingizdan voz kechmang."},
+  {n:77,en:'just',uz:'Faqat / Hozirgina',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"I just finished reading the book.",exuz:"Men hozirgina kitobni o'qib tugatdim."},
+  {n:78,en:'very',uz:'Juda / O\'ta',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"She is very dedicated to her work.",exuz:"U ishiga juda bag'ishlanqan."},
+  {n:79,en:'also',uz:'Ham / Shuningdek',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"She is smart and also hardworking.",exuz:"U aqlli va shuningdek mehnatsevar."},
+  {n:80,en:'now',uz:'Hozir',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"Start working on your goals now.",exuz:"Maqsadlaringiz ustida hozir ishlay boshlang."},
+  {n:81,en:'then',uz:'Keyin / O\'shanda',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"First think, then act wisely.",exuz:"Avval o'ylang, keyin aqlli harakat qiling."},
+  {n:82,en:'still',uz:'Hali ham',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"I still have a lot to learn.",exuz:"Men hali ham ko'p narsalarni o'rganishim kerak."},
+  {n:83,en:'even',uz:'Hattoki / Ham',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"Even small progress is progress.",exuz:"Hattoki kichik rivojlanish ham rivojlanishdir."},
+  {n:84,en:'never',uz:'Hech qachon',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"Never stop learning new things.",exuz:"Yangi narsalarni o'rganishni hech qachon to'xtatmang."},
+  {n:85,en:'always',uz:'Har doim',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"Always be kind to others.",exuz:"Har doim boshqalarga mehribon bo\'ling."},
+  {n:86,en:'already',uz:'Allaqachon',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"She has already finished the task.",exuz:"U allaqachon vazifani tugatdi."},
+  {n:87,en:'only',uz:'Faqat',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"You only fail when you stop trying.",exuz:"Harakat qilishni to'xtatgandagina muvaffaqiyatsiz bo'lasiz."},
+  {n:88,en:'really',uz:'Haqiqatan ham',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"I really enjoy learning languages.",exuz:"Men tillarni o'rganishni haqiqatan ham yaxshi ko'raman."},
+  {n:89,en:'well',uz:'Yaxshi (ravish)',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"She speaks English very well.",exuz:"U ingliz tilida juda yaxshi gapiradi."},
+  {n:90,en:'back',uz:'Orqaga / Qaytib',pos:'Adverb',cat:'Ravish',col:'#a06af7',
+   ex:"He came back stronger than before.",exuz:"U oldingiidan kuchliroq qaytdi."},
+
+  // QUANTIFIERS
+  {n:91,en:'all',uz:'Barcha / Hammasi',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"All great things take time.",exuz:"Barcha ulug' narsalar vaqt talab qiladi."},
+  {n:92,en:'many',uz:'Ko\'p (sanaladigan)',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"There are many ways to succeed.",exuz:"Muvaffaqiyatga erishishning ko'p yo'llari bor."},
+  {n:93,en:'some',uz:'Ba\'zi / Biroz',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"Some people learn faster than others.",exuz:"Ba'zi odamlar boshqalardan tezroq o'rganadi."},
+  {n:94,en:'any',uz:'Hech qanday / Istalgan',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"Do you have any questions?",exuz:"Savollaringiz bormi?"},
+  {n:95,en:'most',uz:'Ko\'pchilik / Eng ko\'p',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"Most successful people read daily.",exuz:"Ko'pchilik muvaffaqiyatli odamlar har kuni kitob o'qiydi."},
+  {n:96,en:'much',uz:'Ko\'p (sanalmaydigan)',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"She has much experience in this field.",exuz:"Bu sohada uning ko'p tajribasi bor."},
+  {n:97,en:'each',uz:'Har bir',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"Each day is a new chance.",exuz:"Har bir kun yangi imkoniyat."},
+  {n:98,en:'both',uz:'Ikkalasi ham',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"Both hard work and talent matter.",exuz:"Mehnat ham, iste'dod ham muhim."},
+  {n:99,en:'more',uz:'Ko\'proq',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"The more you read, the more you know.",exuz:"Qancha ko'p o'qisangiz, shuncha ko'p bilasiz."},
+  {n:100,en:'enough',uz:'Yetarli',pos:'Quantifier',cat:'Miqdor',col:'#6af7c0',
+   ex:"You are smart enough to succeed.",exuz:"Siz muvaffaqiyatga erishish uchun yetarlicha aqllisiz."},
+];
+
+// ══════════════════════════════════
+// STRUCTURES DATA
+// ══════════════════════════════════
+const STRUCTURES = [
+  {
+    section:'Asosiy Strukturalar', color:'#7c6af7',
+    items:[
+      {name:'Subject + Verb',level:'A1',levelColor:'#ff9060',
+       formula:'<span>S</span> + <span>V</span>',
+       note:'Eng sodda gap — kim + nima qiladi',
+       examples:[
+         {en:'She <em>runs</em> every morning.',uz:'U har ertalab yuguradi.'},
+         {en:'He <em>works</em> hard.',uz:'U qattiq ishlaydi.'},
+         {en:'They <em>study</em> together.',uz:'Ular birga o\'qiydi.'},
+         {en:'I <em>learn</em> every day.',uz:'Men har kuni o\'rganaman.'},
+       ]},
+      {name:'Subject + Verb + Object',level:'A1',levelColor:'#ff9060',
+       formula:'<span>S</span> + <span>V</span> + <span>O</span>',
+       note:'Kim + nima qiladi + nimani',
+       examples:[
+         {en:'I <em>read</em> books.',uz:'Men kitob o\'qiyman.'},
+         {en:'She <em>loves</em> music.',uz:'U musiqa sevadi.'},
+         {en:'He <em>bought</em> a car.',uz:'U mashina sotib oldi.'},
+         {en:'We <em>speak</em> English.',uz:'Biz inglizcha gaplashamiz.'},
+       ]},
+      {name:'Subject + be + Adjective',level:'A1',levelColor:'#ff9060',
+       formula:'<span>S</span> + <span>be</span> + <span>Adj</span>',
+       note:'Kim + qanday — holat va sifat bildiradi',
+       examples:[
+         {en:'She is <em>beautiful</em>.',uz:'U chiroyli.'},
+         {en:'The task is <em>difficult</em>.',uz:'Vazifa qiyin.'},
+         {en:'They are <em>happy</em>.',uz:'Ular baxtli.'},
+         {en:'I am <em>ready</em>.',uz:'Men tayyorman.'},
+       ]},
+      {name:'There is / There are',level:'A1',levelColor:'#ff9060',
+       formula:'<span>There is</span> + <span>singular</span> / <span>There are</span> + <span>plural</span>',
+       note:'Biror joyda biror narsa borligini bildiradi',
+       examples:[
+         {en:'There <em>is</em> a book on the table.',uz:'Stolda kitob bor.'},
+         {en:'There <em>are</em> many students.',uz:'Ko\'p talabalar bor.'},
+         {en:'There <em>is</em> no time to waste.',uz:'Sarflash uchun vaqt yo\'q.'},
+         {en:'There <em>are</em> two options.',uz:'Ikki variant bor.'},
+       ]},
+    ]
+  },
+  {
+    section:'Savollar', color:'#f76a8a',
+    items:[
+      {name:'Yes/No savol — do/does',level:'A1-A2',levelColor:'#f0c060',
+       formula:'<span>Do/Does</span> + <span>S</span> + <span>V</span> + ?',
+       note:'Harakat fe\'llari bilan savol — javob "ha" yoki "yo\'q"',
+       examples:[
+         {en:'<em>Do</em> you speak English?',uz:'Siz inglizcha gaplashrasizmi?'},
+         {en:'<em>Does</em> she study hard?',uz:'U qattiq o\'qiydimi?'},
+         {en:'<em>Do</em> they live here?',uz:'Ular shu yerda yashaydimi?'},
+         {en:'<em>Does</em> he know you?',uz:'U sizni biladimi?'},
+       ]},
+      {name:'Wh- savollar',level:'A2',levelColor:'#f0c060',
+       formula:'<span>Wh-</span> + <span>do/does/did</span> + <span>S</span> + <span>V</span> + ?',
+       note:'What, Where, When, Why, Who, How bilan savol',
+       examples:[
+         {en:'<em>What</em> do you want?',uz:'Siz nima xohlaysiz?'},
+         {en:'<em>Where</em> does she live?',uz:'U qayerda yashaydi?'},
+         {en:'<em>Why</em> did he leave?',uz:'U nima uchun ketdi?'},
+         {en:'<em>How</em> do you feel?',uz:'O\'zingizni qanday his qilyapsiz?'},
+       ]},
+    ]
+  },
+  {
+    section:'Vaqt Strukturalari', color:'#6ab4f7',
+    items:[
+      {name:'Present Simple',level:'A1',levelColor:'#ff9060',
+       formula:'<span>S</span> + <span>V(s/es)</span> — odatiy harakat',
+       note:'Kundalik odatlar, haqiqatlar uchun',
+       examples:[
+         {en:'She <em>reads</em> every night.',uz:'U har kecha kitob o\'qiydi.'},
+         {en:'The sun <em>rises</em> in the east.',uz:'Quyosh sharqdan chiqadi.'},
+         {en:'I <em>study</em> English daily.',uz:'Men har kuni ingliz tilini o\'rganaman.'},
+         {en:'He <em>works</em> in a bank.',uz:'U bankda ishlaydi.'},
+       ]},
+      {name:'Past Simple',level:'A2',levelColor:'#f0c060',
+       formula:'<span>S</span> + <span>V2 (ed)</span> — o\'tmish',
+       note:'Tugallangan o\'tmish harakati',
+       examples:[
+         {en:'She <em>arrived</em> late yesterday.',uz:'U kecha kech keldi.'},
+         {en:'He <em>studied</em> all night.',uz:'U butun kecha o\'qidi.'},
+         {en:'They <em>went</em> to London.',uz:'Ular Londonga borishdi.'},
+         {en:'I <em>finished</em> the book.',uz:'Men kitobni tugatdim.'},
+       ]},
+      {name:'Present Perfect',level:'B1',levelColor:'#80c040',
+       formula:'<span>S</span> + <span>have/has</span> + <span>V3</span>',
+       note:'O\'tmishda bo\'lgan, hozir bilan bog\'liq harakat',
+       examples:[
+         {en:'I <em>have learned</em> 100 words.',uz:'Men 100 ta so\'z o\'rgandim.'},
+         {en:'She <em>has finished</em> the task.',uz:'U vazifani tugatdi.'},
+         {en:'They <em>have never been</em> to Paris.',uz:'Ular hech qachon Parijda bo\'lmagan.'},
+         {en:'He <em>has already left</em>.',uz:'U allaqachon ketdi.'},
+       ]},
+      {name:'Past Continuous',level:'B1',levelColor:'#80c040',
+       formula:'<span>S</span> + <span>was/were</span> + <span>V-ing</span>',
+       note:'O\'tmishda davom etayotgan harakat — fon',
+       examples:[
+         {en:'She <em>was reading</em> when I called.',uz:'Men qo\'ng\'iroq qilganimda u o\'qiyotgan edi.'},
+         {en:'It <em>was raining</em> all morning.',uz:'Butun ertalab yomg\'ir yog\'ayotgan edi.'},
+         {en:'They <em>were talking</em> loudly.',uz:'Ular baland ovozda gaplashayotgan edi.'},
+         {en:'I <em>was studying</em> at midnight.',uz:'Men yarim tunda o\'qiyotgan edim.'},
+       ]},
+      {name:'Past Perfect',level:'B2',levelColor:'#40e0d0',
+       formula:'<span>S</span> + <span>had</span> + <span>V3</span>',
+       note:'O\'tmishdagi o\'tmish — ikki o\'tmish harakatidan avvalgisi',
+       examples:[
+         {en:'She <em>had left</em> before I arrived.',uz:'Men kelishimdan oldin u ketib bo\'gan edi.'},
+         {en:'He <em>had studied</em> for years.',uz:'U yillar davomida o\'qigan edi.'},
+         {en:'They <em>had never met</em> before.',uz:'Ular avval hech qachon uchrashmagan edi.'},
+         {en:'I <em>had finished</em> when he called.',uz:'U qo\'ng\'iroq qilganida men tugatib bo\'gan edim.'},
+       ]},
+      {name:'Future Simple',level:'A2',levelColor:'#f0c060',
+       formula:'<span>S</span> + <span>will</span> + <span>V</span>',
+       note:'Kelajak harakat, spontan qaror',
+       examples:[
+         {en:'I <em>will study</em> harder tomorrow.',uz:'Ertaga ko\'proq o\'qiyman.'},
+         {en:'She <em>will become</em> a doctor.',uz:'U doktor bo\'ladi.'},
+         {en:'They <em>will arrive</em> soon.',uz:'Ular tez orada kelishadi.'},
+         {en:'It <em>will be</em> fine.',uz:'Hammasi yaxshi bo\'ladi.'},
+       ]},
+    ]
+  },
+  {
+    section:'Modal Strukturalar', color:'#f7c06a',
+    items:[
+      {name:'Ability — can/could',level:'A1-A2',levelColor:'#ff9060',
+       formula:'<span>S</span> + <span>can/could</span> + <span>V</span>',
+       note:'Qodir bo\'lish / qodir bo\'lgan',
+       examples:[
+         {en:'She <em>can</em> speak 3 languages.',uz:'U 3 tilda gaplasha oladi.'},
+         {en:'I <em>could</em> swim at age 5.',uz:'5 yoshimda suzishni bilardim.'},
+         {en:'<em>Can</em> you help me?',uz:'Menga yordam bera olasizmi?'},
+         {en:'He <em>can\'t</em> be serious.',uz:'U jiddiy bo\'la olmaydi.'},
+       ]},
+      {name:'Obligation — must/have to',level:'B1',levelColor:'#80c040',
+       formula:'<span>S</span> + <span>must/have to</span> + <span>V</span>',
+       note:'Majburiyat — must (ichki), have to (tashqi)',
+       examples:[
+         {en:'You <em>must</em> study every day.',uz:'Siz har kuni o\'qishingiz shart.'},
+         {en:'She <em>has to</em> wear a uniform.',uz:'U forma kiyishi shart.'},
+         {en:'I <em>must</em> improve my English.',uz:'Men ingliz tilimi yaxshilashim kerak.'},
+         {en:'We <em>have to</em> leave now.',uz:'Biz hozir ketishimiz kerak.'},
+       ]},
+      {name:'Possibility — might/may',level:'B1',levelColor:'#80c040',
+       formula:'<span>S</span> + <span>might/may</span> + <span>V</span>',
+       note:'Ehtimol — may (50%), might (30%)',
+       examples:[
+         {en:'It <em>might</em> rain tomorrow.',uz:'Ertaga yomg\'ir yog\'ishi mumkin.'},
+         {en:'She <em>may</em> be late.',uz:'U kechikishi mumkin.'},
+         {en:'He <em>might</em> know the answer.',uz:'U javobni bilishi mumkin.'},
+         {en:'I <em>may</em> need help.',uz:'Menga yordam kerak bo\'lishi mumkin.'},
+       ]},
+      {name:'Past deduction — must have',level:'B2',levelColor:'#40e0d0',
+       formula:'<span>S</span> + <span>must/can\'t/might have</span> + <span>V3</span>',
+       note:'O\'tmish haqida xulosa chiqarish',
+       examples:[
+         {en:'He <em>must have forgotten</em>.',uz:'U albatta unutgan bo\'lsa kerak.'},
+         {en:'She <em>can\'t have done</em> it.',uz:'U buni qilgan bo\'lishi mumkin emas.'},
+         {en:'They <em>might have left</em> early.',uz:'Ular erta ketgan bo\'lishi mumkin.'},
+         {en:'You <em>should have told</em> me.',uz:'Menga aytishingiz kerak edi.'},
+       ]},
+    ]
+  },
+  {
+    section:'Shartli Gaplar (Conditionals)', color:'#6af7c0',
+    items:[
+      {name:'First Conditional',level:'B1',levelColor:'#80c040',
+       formula:'<span>If</span> + <span>Present Simple</span>, <span>will</span> + <span>V</span>',
+       note:'Mumkin kelajak — real imkoniyat',
+       examples:[
+         {en:'<em>If</em> you study, you <em>will</em> pass.',uz:'Agar o\'qisangiz, o\'tasiz.'},
+         {en:'<em>If</em> it rains, I <em>will</em> stay home.',uz:'Agar yomg\'ir yog\'sa, uyda qolaman.'},
+         {en:'<em>If</em> you try, you <em>will</em> succeed.',uz:'Agar harakat qilsangiz, muvaffaqiyatga erishasiz.'},
+         {en:'<em>If</em> she calls, I <em>will</em> answer.',uz:'Agar u qo\'ng\'iroq qilsa, javob beraman.'},
+       ]},
+      {name:'Second Conditional',level:'B1-B2',levelColor:'#80c040',
+       formula:'<span>If</span> + <span>Past Simple</span>, <span>would</span> + <span>V</span>',
+       note:'Hayoliy / kam ehtimol hozirgi vaziyat',
+       examples:[
+         {en:'<em>If</em> I were rich, I <em>would</em> travel.',uz:'Agar boy bo\'lsam, sayohat qilardim.'},
+         {en:'<em>If</em> she studied, she <em>would</em> pass.',uz:'Agar u o\'qisa, o\'tardi.'},
+         {en:'<em>If</em> I had wings, I <em>would</em> fly.',uz:'Agar qanotim bo\'lsa, uchardim.'},
+         {en:'<em>If</em> you asked, he <em>would</em> help.',uz:'Agar so\'rasangiz, u yordam berardi.'},
+       ]},
+      {name:'Third Conditional',level:'B2',levelColor:'#40e0d0',
+       formula:'<span>If</span> + <span>Past Perfect</span>, <span>would have</span> + <span>V3</span>',
+       note:'O\'tmishda bo\'lmagan narsa haqida afsos',
+       examples:[
+         {en:'<em>If</em> I had studied, I <em>would have passed</em>.',uz:'Agar o\'qiganmda, o\'tgan bo\'lardim.'},
+         {en:'<em>If</em> she had tried, she <em>would have won</em>.',uz:'Agar harakat qilganmda, g\'alaba qilgan bo\'lardi.'},
+         {en:'<em>If</em> I had known, I <em>would have helped</em>.',uz:'Bilganmda, yordam bergan bo\'lardim.'},
+         {en:'<em>If</em> he had come, I <em>would have been</em> happy.',uz:'Kelganmda, baxtli bo\'lardim.'},
+       ]},
+    ]
+  },
+  {
+    section:'Murakkab Strukturalar', color:'#a06af7',
+    items:[
+      {name:'Passive Voice',level:'B1-B2',levelColor:'#40e0d0',
+       formula:'<span>S</span> + <span>be (zamon)</span> + <span>V3</span> + <span>(by...)</span>',
+       note:'Harakat qiluvchi emas, harakat muhim bo\'lganda',
+       examples:[
+         {en:'The book <em>was written</em> by Coelho.',uz:'Kitob Koelo tomonidan yozilgan.'},
+         {en:'English <em>is spoken</em> worldwide.',uz:'Ingliz tili butun dunyoda gapiriladl.'},
+         {en:'The door <em>was opened</em>.',uz:'Eshik ochildi.'},
+         {en:'The results <em>will be announced</em>.',uz:'Natijalar e\'lon qilinadi.'},
+       ]},
+      {name:'Relative Clause',level:'B1-B2',levelColor:'#40e0d0',
+       formula:'<span>N</span> + <span>who/which/that/where</span> + <span>clause</span>',
+       note:'Gapga qo\'shimcha ma\'lumot beradi',
+       examples:[
+         {en:'The man <em>who works</em> here is my uncle.',uz:'Bu yerda ishlaydigan odam mening amakimdir.'},
+         {en:'The book <em>which I read</em> was amazing.',uz:'Men o\'qigan kitob ajoyib edi.'},
+         {en:'The city <em>where I grew up</em> is beautiful.',uz:'Men o\'sgan shahar chiroyli.'},
+         {en:'This is the student <em>whose work</em> I admire.',uz:'Bu ishi admire qiladigan talaba.'},
+       ]},
+      {name:'too...to / enough to',level:'B1-B2',levelColor:'#80c040',
+       formula:'<span>too</span> + <span>adj</span> + <span>to V</span> / <span>adj</span> + <span>enough</span> + <span>to V</span>',
+       note:'Haddan tashqari yoki yetarli miqdor',
+       examples:[
+         {en:'He is <em>too tired to</em> work.',uz:'U ishlash uchun juda charchagan.'},
+         {en:'She is <em>smart enough to</em> solve it.',uz:'U hal qilish uchun yetarlicha aqlli.'},
+         {en:'I am <em>too young to</em> drive.',uz:'Men haydash uchun juda yoshman.'},
+         {en:'She is <em>old enough to</em> decide.',uz:'U qaror qilish uchun yetarlicha katta.'},
+       ]},
+      {name:'Wish + Past Simple/Perfect',level:'B2',levelColor:'#40e0d0',
+       formula:'<span>I wish</span> + <span>Past Simple</span> (hozir) / <span>Past Perfect</span> (o\'tmish)',
+       note:'Haqiqatga zid xohish',
+       examples:[
+         {en:'I <em>wish I knew</em> the answer.',uz:'Kaoshki javobni bilsam.'},
+         {en:'She <em>wishes she were</em> taller.',uz:'Kaoshki balandroq bo\'lsa.'},
+         {en:'I <em>wish I had studied</em> more.',uz:'Kaoshki ko\'proq o\'qiganmda.'},
+         {en:'He <em>wishes he hadn\'t said</em> that.',uz:'Kaoshki uni aytmagan bo\'lsa.'},
+       ]},
+      {name:'Reported Speech',level:'B2',levelColor:'#40e0d0',
+       formula:'<span>S</span> + <span>said (that)</span> + <span>S</span> + <span>V (bir qadam orqaga)</span>',
+       note:'Kimningdir gapini boshqaga etkazish',
+       examples:[
+         {en:'"I am tired." → She said she <em>was</em> tired.',uz:'"Charchadim" → U charchagan ekanini aytdi.'},
+         {en:'"I will help." → He said he <em>would</em> help.',uz:'"Yordam beraman" → U yordam berishini aytdi.'},
+         {en:'"I can do it." → She said she <em>could</em> do it.',uz:'"Qila olaman" → U qila olishini aytdi.'},
+         {en:'"Where do you live?" → He asked where I <em>lived</em>.',uz:'"Qayerda yashaysiz?" → U qayerda yashasimni so\'radi.'},
+       ]},
+      {name:'Inversion',level:'C1',levelColor:'#a080ff',
+       formula:'<span>Negative adverb</span> + <span>auxiliary</span> + <span>S</span> + <span>V</span>',
+       note:'Kuchli ta\'kid uchun — rasmiy, adabiy uslub',
+       examples:[
+         {en:'<em>Never have I</em> seen such beauty.',uz:'Bunday go\'zellikni hech qachon ko\'rmagan edim.'},
+         {en:'<em>Not only did</em> she win, she broke records.',uz:'U nafaqat g\'alaba qildi, rekord ham sindrdi.'},
+         {en:'<em>Hardly had</em> I arrived when it rained.',uz:'Endigina kelgan edim, yomg\'ir yog\'di.'},
+         {en:'<em>Only then did</em> he understand.',uz:'Faqat o\'shanda u tushundi.'},
+       ]},
+    ]
+  },
+];
+
+// ══════════════════════════════════
+// RENDER WORDS
+// ══════════════════════════════════
+const CAT_COLORS = {
+  'Artikl':'#7c6af7','Olmosh':'#6ab4f7','Fe\'l':'#6af7c0',
+  'Predlog':'#f76a8a','Bog\'lovchi':'#f7c06a','Sifat':'#f7a06a',
+  'Ravish':'#a06af7','Miqdor':'#40e0d0'
+};
+
+function renderWords(list) {
+  const grid = document.getElementById('wordsGrid');
+  const noR = document.getElementById('noResults');
+  if (!list.length) { grid.innerHTML=''; noR.style.display='block'; return; }
+  noR.style.display='none';
+  grid.innerHTML = list.map(w => {
+    const col = CAT_COLORS[w.cat] || w.col;
+    const exEn = w.ex.replace(new RegExp(`\\b${w.en}\\b`,'gi'), m => `<em style="color:${col};text-shadow:0 0 10px ${col}99">${m}</em>`);
+    return `
+    <div class="word-card" style="opacity:0;animation:up .4s forwards">
+      <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:${col};border-radius:3px 0 0 3px;box-shadow:0 0 12px ${col},0 0 24px ${col}66"></div>
+      <div class="word-top">
+        <div class="word-en">${w.en}</div>
+        <div class="word-num">#${String(w.n).padStart(3,'0')}</div>
+      </div>
+      <span class="word-pos" style="background:${col}18;color:${col};border:1px solid ${col}33">${w.pos} · ${w.cat}</span>
+      <div class="word-uz">${w.uz}</div>
+      <div class="word-example">
+        <div class="word-ex-en">${exEn}</div>
+        <div class="word-ex-uz">${w.exuz}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildCatBtns() {
+  const cats = [...new Set(WORDS.map(w=>w.cat))];
+  const wrap = document.getElementById('catBtns');
+  wrap.innerHTML = `<button class="cat-btn on" style="background:#7c6af7;color:#fff" data-cat="all" data-col="#7c6af7">Hammasi (${WORDS.length})</button>`
+    + cats.map(c => {
+      const col = CAT_COLORS[c] || '#7c6af7';
+      const cnt = WORDS.filter(w=>w.cat===c).length;
+      return `<button class="cat-btn" data-cat="${c}" data-col="${col}">${c} (${cnt})</button>`;
+    }).join('');
+  wrap.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => filterByCat(btn.dataset.cat, btn));
+  });
+}
+
+let currentCat = 'all';
+function filterByCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.remove('on');
+    b.style.background='transparent';
+    b.style.color='var(--muted)';
+    b.style.borderColor='var(--border)';
+  });
+  btn.classList.add('on');
+  const col = btn.dataset.col || '#7c6af7';
+  btn.style.background = col;
+  btn.style.color = '#000';
+  btn.style.borderColor = col;
+  filterWords();
+}
+
+function filterWords() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let list = WORDS;
+  if (currentCat !== 'all') list = list.filter(w => w.cat === currentCat);
+  if (q) list = list.filter(w =>
+    w.en.toLowerCase().includes(q) ||
+    w.uz.toLowerCase().includes(q) ||
+    w.ex.toLowerCase().includes(q) ||
+    w.exuz.toLowerCase().includes(q)
+  );
+  renderWords(list);
+}
+
+// ══════════════════════════════════
+// RENDER STRUCTURES
+// ══════════════════════════════════
+function renderStructures() {
+  const container = document.getElementById('structuresContainer');
+  container.innerHTML = STRUCTURES.map(sec => `
+    <div class="struct-section">
+      <div class="struct-section-title" style="color:${sec.color}">
+        ${sec.section}
+        <span>${sec.items.length} ta struktura</span>
+      </div>
+      <div class="struct-cards">
+        ${sec.items.map(item => `
+          <div class="struct-card">
+            <div class="struct-top">
+              <div class="struct-name">${item.name}</div>
+              <span class="struct-level" style="background:${item.levelColor}22;color:${item.levelColor};border:1px solid ${item.levelColor}44">${item.level}</span>
+            </div>
+            <div class="formula">${item.formula}</div>
+            <div class="struct-examples">
+              ${item.examples.map(ex => `
+                <div class="struct-ex">
+                  <div class="en">${ex.en}</div>
+                  <div class="uz">${ex.uz}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="struct-note">💡 ${item.note}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════
+// TAB SWITCH
+// ══════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('page-'+name).classList.add('active');
+}
+
+// ── INIT ──
+buildCatBtns();
+renderWords(WORDS);
+renderStructures();
+</script>
+</body>
+</html>
